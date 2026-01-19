@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Оттегі әлемі — Сұрақ-Жауап ойыны</title>
+  <meta name="description" content="Оттегі туралы қазына ақпарат + сұрақ-жауап викторина + mini-ойындар. Адаптивті әдемі жасыл дизайн." />
+  <style>
+    :root{
+      --bg0:#06110c;
+      --bg1:#071a12;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.10);
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --muted2: rgba(255,255,255,.55);
+      --g1:#35ff9a;
+      --g2:#17d6ff;
+      --y:#ffd166;
+      --r:#ff4d6d;
+      --ok:#2ef7a8;
+      --shadow: 0 18px 45px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1100px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1000px 600px at 15% 10%, rgba(53,255,154,.20), transparent 60%),
+        radial-gradient(900px 650px at 85% 15%, rgba(23,214,255,.18), transparent 55%),
+        radial-gradient(900px 650px at 55% 90%, rgba(255,209,102,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px 16px 64px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(6,17,12,.78), rgba(6,17,12,.35));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      max-width:var(--max); margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 16px;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background:
+        radial-gradient(12px 12px at 28% 30%, rgba(255,255,255,.95), rgba(255,255,255,.1)),
+        radial-gradient(18px 18px at 70% 68%, rgba(53,255,154,.95), rgba(53,255,154,.1)),
+        linear-gradient(135deg, rgba(23,214,255,.55), rgba(53,255,154,.45));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+    }
+    .brand small{display:block; font-weight:600; color:var(--muted2); margin-top:-2px}
+    .navlinks{
+      display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+      justify-content:flex-end;
+    }
+    .pill{
+      padding:9px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      text-decoration:none;
+      font-weight:700;
+      font-size: 13px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+    }
+    .pill:hover{transform: translateY(-1px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18)}
+    .pill.active{
+      background: linear-gradient(135deg, rgba(53,255,154,.25), rgba(23,214,255,.18));
+      border-color: rgba(53,255,154,.35);
+      color: rgba(255,255,255,.95);
+    }
+
+    .hero{
+      margin-top: 14px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(900px 450px at 20% 30%, rgba(53,255,154,.17), transparent 55%),
+        radial-gradient(800px 520px at 75% 40%, rgba(23,214,255,.14), transparent 52%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(400px 220px at 20% 10%, rgba(53,255,154,.16), transparent 60%),
+        radial-gradient(360px 260px at 90% 0%, rgba(23,214,255,.12), transparent 60%);
+      pointer-events:none;
+      filter: blur(0px);
+    }
+    .hero > *{position:relative; z-index:1}
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(26px, 3.4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -0.8px;
+    }
+    .sub{
+      color: var(--muted);
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      line-height: 1.45;
+    }
+    .ctaRow{display:flex; flex-wrap:wrap; gap:10px; margin-top: 6px}
+    .btn{
+      cursor:pointer;
+      border:none;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-weight: 900;
+      letter-spacing:.2px;
+      color: rgba(6,17,12,.95);
+      background: linear-gradient(135deg, rgba(53,255,154,1), rgba(23,214,255,1));
+      box-shadow: 0 14px 34px rgba(0,0,0,.35);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn:hover{transform: translateY(-1px); filter: brightness(1.03)}
+    .btn.secondary{
+      color: rgba(255,255,255,.92);
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: none;
+    }
+    .btn.secondary:hover{background: rgba(255,255,255,.11)}
+    .statgrid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      align-content:start;
+    }
+    .stat{
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      padding: 12px 12px;
+    }
+    .stat b{display:block; font-size: 18px}
+    .stat span{color: var(--muted2); font-size: 12.5px}
+    .spark{
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px dashed rgba(53,255,154,.35);
+      background: linear-gradient(135deg, rgba(53,255,154,.10), rgba(23,214,255,.08));
+      color: rgba(255,255,255,.88);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    main{margin-top: 18px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .panel{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .panelHead{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap: 12px;
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    }
+    .panelHead h2{
+      margin:0;
+      font-size: 18px;
+      letter-spacing: -0.2px;
+    }
+    .panelHead p{margin:6px 0 0; color:var(--muted); font-size: 13.5px; line-height:1.35}
+    .panelBody{padding: 14px}
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+    }
+    .card{
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+      padding: 12px;
+      min-height: 120px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(240px 120px at 25% 20%, rgba(53,255,154,.14), transparent 60%),
+        radial-gradient(240px 120px at 90% 10%, rgba(23,214,255,.12), transparent 55%);
+      pointer-events:none;
+    }
+    .card > *{position:relative; z-index:1}
+    .tag{
+      display:inline-flex;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(255,255,255,.82);
+      padding: 5px 8px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      margin-bottom: 10px;
+    }
+    .card h3{margin:0 0 6px; font-size: 15px}
+    .card p{margin:0; color: var(--muted); font-size: 13px; line-height: 1.35}
+
+    .twoCols{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px;
+      align-items:start;
+    }
+
+    .quizBox{
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+      padding: 12px;
+    }
+    .progress{
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .bar{
+      flex:1;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .fill{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(53,255,154,1), rgba(23,214,255,1));
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+    .score{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .qText{
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      margin: 8px 0 10px;
+      font-size: 16px;
+      line-height: 1.28;
+    }
+    .choices{
+      display:grid;
+      gap: 10px;
+    }
+    .choice{
+      text-align:left;
+      width:100%;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      padding: 11px 12px;
+      color: rgba(255,255,255,.92);
+      font-weight: 800;
+      cursor:pointer;
+      transition: transform .14s ease, background .14s ease, border-color .14s ease;
+    }
+    .choice:hover{transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.18)}
+    .choice.correct{border-color: rgba(46,247,168,.55); background: rgba(46,247,168,.12)}
+    .choice.wrong{border-color: rgba(255,77,109,.55); background: rgba(255,77,109,.12)}
+    .hint{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .row{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top: 10px;
+      align-items:center;
+    }
+    .chip{
+      border-radius: 999px;
+      padding: 7px 10px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+
+    .gameBox{
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+      padding: 12px;
+    }
+    .miniTitle{margin:0 0 8px; font-size: 14px; font-weight: 950}
+    .miniSub{margin:0 0 12px; color:var(--muted); font-size: 13px; line-height: 1.35}
+    .input{
+      width:100%;
+      border-radius: 14px;
+      padding: 11px 12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.92);
+      outline:none;
+      font-weight: 850;
+    }
+    .input:focus{border-color: rgba(53,255,154,.40)}
+    .kpi{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .kpi .stat{min-height:auto}
+    .toast{
+      margin-top: 10px;
+      border-radius: 14px;
+      padding: 10px 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .toast.good{border-color: rgba(46,247,168,.45); background: rgba(46,247,168,.10); color: rgba(255,255,255,.90)}
+    .toast.bad{border-color: rgba(255,77,109,.45); background: rgba(255,77,109,.10); color: rgba(255,255,255,.90)}
+    .footer{
+      margin-top: 18px;
+      color: var(--muted2);
+      font-size: 12px;
+      text-align:center;
+      opacity:.95;
+    }
+
+    /* responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns: 1fr; padding: 18px}
+      .cards{grid-template-columns: repeat(2, minmax(0,1fr))}
+      .twoCols{grid-template-columns: 1fr}
+    }
+    @media (max-width: 560px){
+      .cards{grid-template-columns: 1fr}
+      .statgrid{grid-template-columns: 1fr}
+      .kpi{grid-template-columns: 1fr}
+      .pill{font-size:12px; padding:8px 10px}
+      .choice{font-size: 13.5px}
+    }
+
+    /* small scroll help */
+    section{scroll-margin-top: 86px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand" aria-label="Brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        Оттегі әлемі
+        <small>қазына ақпарат + ойындар</small>
+      </div>
+    </div>
+    <nav class="navlinks" aria-label="Navigation">
+      <a class="pill active" href="#home" data-nav>Басты</a>
+      <a class="pill" href="#treasure" data-nav>Қазына</a>
+      <a class="pill" href="#quiz" data-nav>Сұрақ-жауап</a>
+      <a class="pill" href="#games" data-nav>Mini-ойындар</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section id="home" class="hero" aria-label="Hero">
+    <div>
+      <h1>Оттегі туралы бәрі: <span style="background:linear-gradient(90deg,var(--g1),var(--g2)); -webkit-background-clip:text; background-clip:text; color:transparent;">қазына + викторина + ойын</span></h1>
+      <p class="sub">
+        Бұл сайтта оттегі (O₂) туралы ең қызық мәліметтер бар және өзіңді тексеретін сұрақ-жауап ойыны бар.
+        Төменде бірден бастай бер — бәрі телефонға да, компьютерге де әдемі бейімделеді.
+      </p>
+      <div class="ctaRow">
+        <button class="btn" onclick="scrollToId('quiz')">Викторинаны бастау 🚀</button>
+        <button class="btn secondary" onclick="scrollToId('treasure')">Қазына ақпаратты оқу 💎</button>
+        <button class="btn secondary" onclick="scrollToId('games')">Mini-ойындар 🎮</button>
+      </div>
+
+      <div class="spark" id="dailyFact" aria-live="polite"></div>
+    </div>
+
+    <div>
+      <div class="statgrid" aria-label="Quick stats">
+        <div class="stat">
+          <b>≈21%</b>
+          <span>Ауаның көлеміндегі O₂ үлесі</span>
+        </div>
+        <div class="stat">
+          <b>8</b>
+          <span>Оттегінің атом нөмірі</span>
+        </div>
+        <div class="stat">
+          <b>2</b>
+          <span>O₂ — екі атомнан тұратын молекула</span>
+        </div>
+        <div class="stat">
+          <b>🔥 + 💨</b>
+          <span>Жануды қолдайды, өзі жанбайды</span>
+        </div>
+      </div>
+
+      <div class="spark">
+        <b>Кішкентай лайфхак:</b> <br>
+        “Оттегі — тыныс алу үшін керек, бірақ <u>артық</u> болса да қауіпті. Дұрыс мөлшер — ең маңыздысы!”
+      </div>
+    </div>
+  </section>
+
+  <main class="grid">
+    <!-- Treasure -->
+    <section id="treasure" class="panel" aria-label="Treasure info">
+      <div class="panelHead">
+        <div>
+          <h2>💎 Оттегі қазынасы (ақпарат)</h2>
+          <p>Қысқа да нұсқа карточкалар: мектепке өте ыңғайлы, қызық фактілермен.</p>
+        </div>
+        <div class="row">
+          <span class="chip" id="readCounter">Оқылғаны: 0</span>
+          <button class="btn secondary" onclick="expandAll()">Барлығын ашу</button>
+        </div>
+      </div>
+
+      <div class="panelBody">
+        <div class="cards" id="infoCards"></div>
+      </div>
+    </section>
+
+    <!-- Quiz + Games -->
+    <section id="quiz" class="panel" aria-label="Quiz">
+      <div class="panelHead">
+        <div>
+          <h2>🧠 Сұрақ-жауап ойыны (Викторина)</h2>
+          <p>20 сұрақ. Дұрыс жауап берсең ұпай өседі. Соңында нәтиже көрсетіледі.</p>
+        </div>
+        <div class="row">
+          <button class="btn secondary" onclick="resetQuiz()">Қайта бастау</button>
+          <button class="btn secondary" onclick="toggleHardMode()" id="hardBtn">Hard режим: OFF</button>
+        </div>
+      </div>
+
+      <div class="panelBody">
+        <div class="twoCols">
+          <div class="quizBox">
+            <div class="progress">
+              <div class="bar" aria-label="Progress bar"><div class="fill" id="fill"></div></div>
+              <div class="score" id="scoreTxt">Ұпай: 0 • 0/0</div>
+            </div>
+
+            <div class="qText" id="qText">Жүктелуде...</div>
+
+            <div class="choices" id="choices"></div>
+
+            <div class="hint" id="hint"></div>
+
+            <div class="row">
+              <span class="chip" id="timeChip">⏱ 0s</span>
+              <span class="chip" id="streakChip">🔥 streak: 0</span>
+              <span class="chip" id="levelChip">⭐ деңгей: 1</span>
+            </div>
+
+            <div class="row">
+              <button class="btn secondary" onclick="skipQuestion()">Өткізіп жіберу</button>
+              <button class="btn" onclick="nextQuestion()" id="nextBtn" disabled>Келесі ➜</button>
+            </div>
+
+            <div class="toast" id="quizToast">Кеңес: жауап таңда да, сосын “Келесі” бас.</div>
+          </div>
+
+          <div class="gameBox" aria-label="Mini game preview">
+            <div class="miniTitle">🎯 Жылдам жаттығу</div>
+            <p class="miniSub">Викторинадан бөлек: “Дұрыс/Бұрыс” режимін бірден ойнап көр.</p>
+
+            <button class="btn" onclick="scrollToId('games')">Mini-ойындарға өту</button>
+
+            <div class="kpi">
+              <div class="stat">
+                <b id="bestQuiz">0</b>
+                <span>Ең жақсы викторина ұпайы</span>
+              </div>
+              <div class="stat">
+                <b id="bestTF">0</b>
+                <span>Дұрыс/Бұрыс рекорды</span>
+              </div>
+              <div class="stat">
+                <b id="bestWord">0</b>
+                <span>Сөз құрастыр рекорды</span>
+              </div>
+            </div>
+
+            <div class="spark" style="margin-top:12px">
+              <b>Неге оттегі маңызды?</b><br>
+              Өйткені жасушалар энергияны (АТФ) оттегі арқылы көбірек өндіреді — сол үшін біз дем аламыз.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games -->
+    <section id="games" class="panel" aria-label="Mini games">
+      <div class="panelHead">
+        <div>
+          <h2>🎮 Mini-ойындар</h2>
+          <p>Екеуі де тез әрі қызық. Рекорд сақталады (осы құрылғыда).</p>
+        </div>
+        <div class="row">
+          <button class="btn secondary" onclick="resetRecords()">Рекордты өшіру</button>
+        </div>
+      </div>
+
+      <div class="panelBody">
+        <div class="twoCols">
+          <!-- Word Scramble -->
+          <div class="gameBox">
+            <div class="miniTitle">🧩 Ойын 1: “Сөзді құрастыр”</div>
+            <p class="miniSub">Араласқан әріптерден дұрыс сөзді тап. Тақырып — оттегі мен ғылым.</p>
+
+            <div class="row" style="justify-content:space-between">
+              <span class="chip" id="scrambleHint">Деңгей: 1</span>
+              <span class="chip" id="scrambleScore">Ұпай: 0</span>
+            </div>
+
+            <div class="qText" style="margin-top:10px">
+              <span style="color:var(--muted2); font-weight:800; font-size:13px">Аралас сөз:</span><br>
+              <span id="scrambleWord" style="font-family:var(--mono)"></span>
+            </div>
+
+            <input class="input" id="scrambleInput" placeholder="Жауабыңды жаз..." autocomplete="off" />
+            <div class="row">
+              <button class="btn secondary" onclick="newScramble()">Жаңа сөз</button>
+              <button class="btn" onclick="checkScramble()">Тексеру</button>
+            </div>
+
+            <div class="toast" id="scrambleToast">Кеңес: кириллицамен жаз (мысалы: “оттегі”).</div>
+          </div>
+
+          <!-- True/False -->
+          <div class="gameBox">
+            <div class="miniTitle">⚡ Ойын 2: “Дұрыс / Бұрыс” (30 секунд)</div>
+            <p class="miniSub">30 секунд ішінде мүмкіндігінше көп дұрыс жауап бер. Жылдамдық маңызды!</p>
+
+            <div class="row" style="justify-content:space-between">
+              <span class="chip" id="tfTime">⏱ 30s</span>
+              <span class="chip" id="tfScore">Ұпай: 0</span>
+            </div>
+
+            <div class="qText" id="tfText" style="min-height:52px">Бастау үшін “Start” бас.</div>
+
+            <div class="row">
+              <button class="btn secondary" onclick="tfStart()">Start</button>
+              <button class="choice" style="flex:1" onclick="tfAnswer(true)">✅ Дұрыс</button>
+              <button class="choice" style="flex:1" onclick="tfAnswer(false)">❌ Бұрыс</button>
+            </div>
+
+            <div class="toast" id="tfToast">Ескерту: Start баспайынша жауап саналмайды.</div>
+          </div>
+        </div>
+
+        <div class="footer">
+          GreenGames Studio стилінде жасыл тақырыптағы оқу-ойын сайты ✨
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Helpers
+  const $ = (id) => document.getElementById(id);
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  function scrollToId(id){ document.querySelector('#'+id).scrollIntoView({behavior:'smooth', block:'start'}); }
+
+  // Nav active state
+  const navLinks = [...document.querySelectorAll('[data-nav]')];
+  const sections = ['home','treasure','quiz','games'].map(id => document.getElementById(id));
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+e.target.id));
+      }
+    });
+  }, {threshold:.5});
+  sections.forEach(s=>obs.observe(s));
+
+  // Daily-ish fact (rotating)
+  const facts = [
+    "🌿 Факт: Оттегі Жер атмосферасында ~21% көлемді алады. Бірақ тыныс алуға ең қолайлысы — осы мөлшер!",
+    "🧪 Факт: O₂ молекуласы екі оттегі атомынан тұрады, ал озон — O₃.",
+    "🔥 Факт: Оттегі жануды қолдайды, бірақ өзі “жанатын зат” емес.",
+    "🏥 Факт: Медицинада оттегі қоспасы науқастың тынысын жеңілдету үшін қолданылады (дәл мөлшермен!).",
+    "🌊 Факт: Суда еріген оттегі балықтар мен су жануарлары үшін өте маңызды."
+  ];
+  (function setFact(){
+    const day = new Date().getDate();
+    $('dailyFact').innerHTML = facts[day % facts.length];
+  })();
+
+  // Info cards (treasure)
+  const info = [
+    {tag:"Негізгі", title:"Оттегі деген не?", text:"Оттегі — химиялық элемент (O), атом нөмірі 8. Табиғатта көбіне O₂ түрінде болады және тыныс алу үшін қажет."},
+    {tag:"Атмосфера", title:"Ауадағы үлесі", text:"Құрғақ ауаның шамамен 21%-ы оттегі. Қалғаны негізінен азот (N₂) және басқа газдар."},
+    {tag:"Тыныс алу", title:"Неге бізге керек?", text:"Жасушалар энергияны (АТФ) өндіру үшін оттегіні қолданады. Бұл процесс — жасушалық тыныс алу."},
+    {tag:"Жану", title:"Жану қалай жүреді?", text:"Жану — оттегімен тотығу реакциясы. Оттегі көп болса, жану күшейеді (қауіп те артады)."},
+    {tag:"Су", title:"Судағы оттегі", text:"Суда еріген оттегі су экожүйесіне өмір береді. Ластану оттегіні азайтып, балықтарға зиян."},
+    {tag:"Өсімдік", title:"Фотосинтез", text:"Өсімдіктер фотосинтез кезінде оттегін бөледі. Сондықтан орман — табиғи “оттегі фабрикасы”."},
+    {tag:"Озон", title:"O₃ (озон) не?", text:"Озон — үш атомды оттегі (O₃). Атмосферада озон қабаты Күннің ультракүлгін сәулесінен қорғайды."},
+    {tag:"Қауіпсіздік", title:"Оттегі баллоны", text:"Оттегі жануды күшейтеді. Баллонмен жұмыс істегенде май/от/ұшқыннан сақ болу керек."},
+    {tag:"Тот", title:"Тотығу (коррозия)", text:"Темірдің тот басуы — оттегімен тотығу. Бұл да химиялық реакцияның бір түрі."},
+    {tag:"Температура", title:"Қайнау/Қату", text:"Оттегі өте төмен температурада сұйықтанады. Сұйық оттегі көгілдір түсті болады."},
+    {tag:"Тарих", title:"Ашылуы", text:"Оттегіні зерттеген ғалымдар көп: Пристли мен Шееле тәуелсіз түрде бөліп алған, кейін Лавуазье атауын енгізген."},
+    {tag:"Қызық", title:"Иіс сезу", text:"Кей иістердің шығуы оттегімен реакцияларға байланысты. Бірақ таза оттегінің өзі иіссіз."}
+  ];
+  let readCount = 0;
+  function renderInfo(){
+    const wrap = $('infoCards');
+    wrap.innerHTML = '';
+    info.forEach((c, idx)=>{
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.innerHTML = `
+        <span class="tag">${c.tag}</span>
+        <h3>${c.title}</h3>
+        <p id="p${idx}" style="display:none">${c.text}</p>
+        <div class="row" style="margin-top:10px">
+          <button class="btn secondary" style="padding:9px 11px;border-radius:12px" data-toggle="${idx}">Ашу / Жабу</button>
+          <span class="chip" style="opacity:.9">#${idx+1}</span>
+        </div>
+      `;
+      wrap.appendChild(el);
+    });
+
+    wrap.querySelectorAll('[data-toggle]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const i = +btn.getAttribute('data-toggle');
+        const p = $('p'+i);
+        const wasHidden = p.style.display === 'none';
+        p.style.display = wasHidden ? 'block' : 'none';
+        if(wasHidden){ readCount++; $('readCounter').textContent = `Оқылғаны: ${readCount}`; }
+      });
+    });
+  }
+  function expandAll(){
+    info.forEach((_, i)=>{
+      const p = $('p'+i);
+      if(p && p.style.display==='none'){ p.style.display='block'; readCount++; }
+    });
+    $('readCounter').textContent = `Оқылғаны: ${readCount}`;
+  }
+  renderInfo();
+
+  // Quiz
+  const quizAll = [
+    {q:"Оттегінің химиялық таңбасы қандай?", a:["O₂","O","Ox","Og"], c:1, h:"Элементтің таңбасы бір әріп — O."},
+    {q:"Оттегінің атом нөмірі нешеге тең?", a:["6","7","8","10"], c:2, h:"Оттегі — 8-элемент."},
+    {q:"Ауадағы оттегінің шамамен үлесі қанша?", a:["10%","21%","50%","78%"], c:1, h:"~21% көлем бойынша."},
+    {q:"O₂ нені білдіреді?", a:["Бір атом","Екі атомнан тұратын молекула","Үш атом","Оттегінің тұзы"], c:1, h:"Молекуладағы 2 атом."},
+    {q:"Оттегі жануды қалай әсер етеді?", a:["Тоқтатады","Қолдайды/күшейтеді","Өзі жанады","Еш әсер етпейді"], c:1, h:"Жану — оттегімен тотығу."},
+    {q:"Фотосинтез нәтижесінде өсімдік не бөледі?", a:["Азот","Оттегі","Метан","Гелий"], c:1, h:"Оттегі — фотосинтездің “сыйлығы”."},
+    {q:"Озонның формуласы қандай?", a:["O₃","O₂","CO₂","H₂O"], c:0, h:"Озон — үш атомды оттегі."},
+    {q:"Суда еріген оттегі не үшін қажет?", a:["Күнге","Балықтарға тыныс алуға","Тасты ерітуге","Шаңға"], c:1, h:"Су жануарлары үшін маңызды."},
+    {q:"Темірдің тот басуы қандай процесс?", a:["Балқу","Булану","Тотығу","Қату"], c:2, h:"Коррозия — тотығу."},
+    {q:"Таза оттегінің иісі қандай?", a:["Тәтті","Иіссіз","Ащы","Қышқыл"], c:1, h:"Таза оттегі иіссіз."},
+    {q:"Оттегі көп ортада қауіп неліктен өседі?", a:["Су көбейеді","Жану күшейеді","Тас жұмсарады","Жер тоқтайды"], c:1, h:"Ұшқын болса тез жанады."},
+    {q:"Оттегі көбіне табиғатта қай түрде?", a:["O","O₂","O₃ ғана","OOO"], c:1, h:"Ең тұрақтысы — O₂."},
+    {q:"Ауадағы ең көп газ қайсы?", a:["Оттегі","Азот","Сутек","Озон"], c:1, h:"Азот ~78%."},
+    {q:"Жасушалық тыныс алуда оттегі не үшін керек?", a:["Энергия өндіруге көмектеседі","Түсті бояйды","Суды қатырады","Қағаз жасайды"], c:0, h:"АТФ көбірек түзіледі."},
+    {q:"Оттегі тірі ағзаға өте көп болса…", a:["Әрқашан пайдалы","Еш әсер жоқ","Зиян болуы мүмкін","Суды тәтті етеді"], c:2, h:"Мөлшер маңызды."},
+    {q:"O₃ (озон) қабаты не істейді?", a:["Дәм береді","Ультракүлгіннен қорғайды","Тасты ерітеді","Қар жаудырады"], c:1, h:"Күннің UV сәулесінен."},
+    {q:"Жану реакциясы көбіне қандай реакция?", a:["Тотығу","Бейтарап","Қышқылдану","Қату"], c:0, h:"Оттегі қатысады."},
+    {q:"Оттегі туралы дұрыс тұжырымды таңда:", a:["Оттегі өзі жанады","Оттегі жануды қолдайды","Оттегі металл","Оттегі тек суда болады"], c:1, h:"Өзі жанбайды, бірақ қолдайды."},
+    {q:"Оттегі баллонын маймен ұстау неге қауіпті?", a:["Су болып кетеді","Май оттегімен тез тұтанады","Баллон суиды","Дәмі бұзылады"], c:1, h:"Оттегі жануды күшейтеді."},
+    {q:"Сұйық оттегінің түсі қандай болады?", a:["Қызыл","Көгілдір","Қара","Сары"], c:1, h:"Өте суықта көгілдір."},
+  ];
+
+  let hardMode = false;
+  let quiz = [];
+  let qi = 0, score = 0, correct = 0, streak = 0;
+  let answered = false;
+  let timer = null;
+  let seconds = 0;
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+
+  function startTimer(){
+    stopTimer();
+    seconds = 0;
+    $('timeChip').textContent = `⏱ ${seconds}s`;
+    timer = setInterval(()=>{
+      seconds++;
+      $('timeChip').textContent = `⏱ ${seconds}s`;
+    }, 1000);
+  }
+  function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
+
+  function loadRecords(){
+    $('bestQuiz').textContent = localStorage.getItem('bestQuiz') || '0';
+    $('bestTF').textContent = localStorage.getItem('bestTF') || '0';
+    $('bestWord').textContent = localStorage.getItem('bestWord') || '0';
+  }
+  loadRecords();
+
+  function saveBest(key, value){
+    const old = parseInt(localStorage.getItem(key) || '0', 10);
+    if(value > old){
+      localStorage.setItem(key, String(value));
+      loadRecords();
+    }
+  }
+
+  function buildQuiz(){
+    quiz = shuffle(quizAll);
+    qi = 0; score = 0; correct = 0; streak = 0; answered=false;
+    $('quizToast').className = 'toast';
+    $('quizToast').textContent = 'Кеңес: жауап таңда да, сосын “Келесі” бас.';
+    $('nextBtn').disabled = true;
+    updateHUD();
+    renderQuestion();
+    startTimer();
+  }
+
+  function updateHUD(){
+    $('scoreTxt').textContent = `Ұпай: ${score} • ${correct}/${quiz.length}`;
+    $('streakChip').textContent = `🔥 streak: ${streak}`;
+    const lvl = 1 + Math.floor(correct / 5);
+    $('levelChip').textContent = `⭐ деңгей: ${lvl}`;
+    $('fill').style.width = `${(qi/quiz.length)*100}%`;
+  }
+
+  function renderQuestion(){
+    answered = false;
+    $('nextBtn').disabled = true;
+    $('hint').textContent = '';
+    const item = quiz[qi];
+    if(!item){
+      finishQuiz();
+      return;
+    }
+    $('qText').textContent = `(${qi+1}/${quiz.length}) ${item.q}`;
+    const choices = $('choices');
+    choices.innerHTML = '';
+    const order = hardMode ? shuffle([0,1,2,3]) : [0,1,2,3];
+    order.forEach(idx=>{
+      const btn = document.createElement('button');
+      btn.className = 'choice';
+      btn.textContent = item.a[idx];
+      btn.addEventListener('click', ()=> choose(idx, btn));
+      choices.appendChild(btn);
+    });
+    updateHUD();
+  }
+
+  function choose(idx, btn){
+    if(answered) return;
+    answered = true;
+    $('nextBtn').disabled = false;
+
+    const item = quiz[qi];
+    const allBtns = [...$('choices').querySelectorAll('.choice')];
+
+    const isCorrect = (idx === item.c);
+
+    // scoring
+    if(isCorrect){
+      correct++;
+      streak++;
+      const speedBonus = hardMode ? clamp(12 - Math.floor(seconds/3), 1, 12) : clamp(8 - Math.floor(seconds/4), 1, 8);
+      score += 10 + (streak>=3 ? 4 : 0) + speedBonus;
+      btn.classList.add('correct');
+      $('quizToast').className = 'toast good';
+      $('quizToast').textContent = `Дұрыс! +${10 + (streak>=3 ? 4 : 0) } ұпай (жылдамдық бонус бар)`;
+    }else{
+      streak = 0;
+      score = Math.max(0, score - (hardMode ? 4 : 2));
+      btn.classList.add('wrong');
+      // mark correct
+      allBtns.forEach(b=>{
+        if(b.textContent === item.a[item.c]) b.classList.add('correct');
+      });
+      $('quizToast').className = 'toast bad';
+      $('quizToast').textContent = 'Қате 😅 Дұрыс жауап жасылмен белгіленді.';
+    }
+
+    $('hint').textContent = `Түсіндірме: ${item.h}`;
+    updateHUD();
+  }
+
+  function nextQuestion(){
+    if(!answered) return;
+    qi++;
+    $('fill').style.width = `${(qi/quiz.length)*100}%`;
+    if(qi >= quiz.length){
+      finishQuiz();
+    }else{
+      renderQuestion();
+      startTimer();
+    }
+  }
+
+  function skipQuestion(){
+    // small penalty
+    score = Math.max(0, score - (hardMode ? 3 : 1));
+    streak = 0;
+    $('quizToast').className = 'toast';
+    $('quizToast').textContent = 'Өткізілді. Келесі сұраққа өттік.';
+    qi++;
+    if(qi >= quiz.length){
+      finishQuiz();
+    }else{
+      renderQuestion();
+      startTimer();
+    }
+  }
+
+  function finishQuiz(){
+    stopTimer();
+    $('choices').innerHTML = '';
+    $('qText').textContent = `✅ Бітті! Сенің нәтижең: ${score} ұпай. Дұрыс жауап: ${correct}/${quiz.length}.`;
+    $('hint').textContent = (correct >= 16)
+      ? "🔥 Өте күшті! Сен оттегі тақырыбын керемет білесің!"
+      : (correct >= 10)
+        ? "👍 Жақсы! Тағы бір рет ойнасаң, рекорд жаңарады!"
+        : "💡 Уайымдама — “Оттегі қазынасы” бөлімін оқып алып, қайта ойнап көр!";
+    $('quizToast').className = 'toast good';
+    $('quizToast').textContent = 'Рекорд автоматты түрде сақталады.';
+    $('nextBtn').disabled = true;
+
+    saveBest('bestQuiz', score);
+    updateHUD();
+    $('fill').style.width = '100%';
+  }
+
+  function resetQuiz(){ buildQuiz(); }
+  function toggleHardMode(){
+    hardMode = !hardMode;
+    $('hardBtn').textContent = `Hard режим: ${hardMode ? 'ON' : 'OFF'}`;
+    $('hardBtn').style.borderColor = hardMode ? 'rgba(255,209,102,.35)' : 'rgba(255,255,255,.16)';
+    buildQuiz();
+  }
+
+  // Start quiz at load
+  buildQuiz();
+
+  // Word Scramble game
+  const scramblePool = [
+    {w:"оттегі", hint:"Тыныс алуға ең керек газ"},
+    {w:"озон", hint:"O₃ — атмосферадағы қорғаныс"},
+    {w:"азот", hint:"Ауадағы ең көп газ (~78%)"},
+    {w:"жанужану", hint:"Оттегі қатысатын реакция (бір сөз: ЖАНУ)"},
+    {w:"фотосинтез", hint:"Өсімдік күн сәулесімен оттегі бөледі"},
+    {w:"тынысалу", hint:"Ағзаның негізгі процесі"},
+    {w:"тотығу", hint:"Темірдің тот басуы — осы"},
+    {w:"молекула", hint:"O₂ — осының бір түрі"},
+    {w:"энергия", hint:"Жасуша оттегімен көбірек өндіреді"},
+  ].map(x=>{
+    // normalize "жанужану" -> "жану" but keep hint
+    if(x.w==="жанужану") x.w="жану";
+    return x;
+  });
+
+  let scScore = 0;
+  let scLevel = 1;
+  let currentScramble = null;
+
+  function scrambleWord(word){
+    const arr = word.split('');
+    for(let i=arr.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [arr[i],arr[j]]=[arr[j],arr[i]];
+    }
+    return arr.join('');
+  }
+  function newScramble(){
+    currentScramble = scramblePool[Math.floor(Math.random()*scramblePool.length)];
+    let mixed = scrambleWord(currentScramble.w);
+    if(mixed === currentScramble.w) mixed = scrambleWord(currentScramble.w);
+    $('scrambleWord').textContent = mixed.toUpperCase();
+    $('scrambleInput').value = '';
+    $('scrambleHint').textContent = `Деңгей: ${scLevel} • Кеңес: ${currentScramble.hint}`;
+    $('scrambleToast').className = 'toast';
+    $('scrambleToast').textContent = 'Жауапты жазып, “Тексеру” бас.';
+  }
+  function checkScramble(){
+    const ans = ($('scrambleInput').value || '').trim().toLowerCase();
+    if(!currentScramble) newScramble();
+    if(ans === currentScramble.w){
+      scScore += 10 + Math.min(10, scLevel);
+      scLevel++;
+      $('scrambleToast').className = 'toast good';
+      $('scrambleToast').textContent = `Дұрыс! +${10 + Math.min(10, scLevel-1)} ұпай.`;
+      $('scrambleScore').textContent = `Ұпай: ${scScore}`;
+      saveBest('bestWord', scScore);
+      setTimeout(newScramble, 500);
+    }else{
+      $('scrambleToast').className = 'toast bad';
+      $('scrambleToast').textContent = 'Қате 😅 Тағы бір рет көр. Кеңеске қара!';
+      scLevel = Math.max(1, scLevel-1);
+      $('scrambleHint').textContent = `Деңгей: ${scLevel} • Кеңес: ${currentScramble.hint}`;
+    }
+  }
+  newScramble();
+
+  // True/False 30s game
+  const tfStatements = [
+    {t:"Оттегі ауада шамамен 21% болады.", v:true},
+    {t:"Азот ауада ең аз кездеседі.", v:false},
+    {t:"Оттегі жануды қолдайды.", v:true},
+    {t:"Таза оттегінің иісі өте күшті.", v:false},
+    {t:"Озонның формуласы O₃.", v:true},
+    {t:"Темірдің тот басуы — тотығу емес.", v:false},
+    {t:"Суда еріген оттегі балықтарға қажет.", v:true},
+    {t:"Оттегі тек суда ғана болады.", v:false},
+    {t:"Фотосинтез кезінде өсімдік оттегі бөледі.", v:true},
+    {t:"O₂ молекуласында 3 атом бар.", v:false},
+  ];
+  let tfActive = false, tfLeft = 30, tfScore = 0, tfCur = null, tfTimer=null;
+
+  function tfPick(){
+    tfCur = tfStatements[Math.floor(Math.random()*tfStatements.length)];
+    $('tfText').textContent = tfCur.t;
+  }
+  function tfStart(){
+    tfActive = true;
+    tfLeft = 30;
+    tfScore = 0;
+    $('tfScore').textContent = `Ұпай: ${tfScore}`;
+    $('tfToast').className = 'toast';
+    $('tfToast').textContent = 'Жылдам! 30 секунд ішінде көп жина.';
+    tfPick();
+    if(tfTimer) clearInterval(tfTimer);
+    $('tfTime').textContent = `⏱ ${tfLeft}s`;
+    tfTimer = setInterval(()=>{
+      tfLeft--;
+      $('tfTime').textContent = `⏱ ${tfLeft}s`;
+      if(tfLeft <= 0){
+        clearInterval(tfTimer);
+        tfActive = false;
+        $('tfText').textContent = `⏹ Уақыт бітті! Нәтиже: ${tfScore} ұпай.`;
+        $('tfToast').className = 'toast good';
+        $('tfToast').textContent = 'Рекорд сақталды (егер жаңартсаң).';
+        saveBest('bestTF', tfScore);
+      }
+    }, 1000);
+  }
+  function tfAnswer(val){
+    if(!tfActive) return;
+    if(val === tfCur.v){
+      tfScore += 3;
+      $('tfToast').className = 'toast good';
+      $('tfToast').textContent = 'Дұрыс ✅ +3';
+    }else{
+      tfScore = Math.max(0, tfScore - 1);
+      $('tfToast').className = 'toast bad';
+      $('tfToast').textContent = 'Қате ❌ -1';
+    }
+    $('tfScore').textContent = `Ұпай: ${tfScore}`;
+    tfPick();
+  }
+
+  function resetRecords(){
+    localStorage.removeItem('bestQuiz');
+    localStorage.removeItem('bestTF');
+    localStorage.removeItem('bestWord');
+    loadRecords();
+    $('tfToast').className='toast';
+    $('tfToast').textContent='Рекорд өшірілді.';
+    $('scrambleToast').className='toast';
+    $('scrambleToast').textContent='Рекорд өшірілді.';
+    $('quizToast').className='toast';
+    $('quizToast').textContent='Рекорд өшірілді.';
+  }
+
+  // Keyboard shortcuts (optional)
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter'){
+      if(document.activeElement === $('scrambleInput')) checkScramble();
+    }
+  });
+</script>
+</body>
+        </html>
